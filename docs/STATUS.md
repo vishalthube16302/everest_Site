@@ -2,7 +2,7 @@
 
 Updated: 2026-12-19
 
-**Instant enquiry form (2026-12-19, live on `main`):** our own HTML form (name, phone, product, optional message) posts to Apex REST class `WebsiteInquiryApi` in the FW3 org. Leads still become Opportunities with LeadSource "Web". The form wakes Salesforce when someone starts typing, shows "Still sending" after 5 s and stops after 30 s. Next.js 16.5.3. Next: owner sends one real test lead; keyword SEO. Business name fix postponed. Details: `ops/environments.md`, `DECISIONS.md`.
+**Instant enquiry form (2026-12-19, live on `main`):** our own HTML form (name, phone, product, optional message) posts to Apex REST class `WebsiteInquiryApi` in the FW3 org. Leads still become Opportunities with LeadSource "Web". The form wakes Salesforce when someone starts typing, shows "Still sending" after 5 s and stops after 30 s. Next.js 16.5.3. Real test lead passed on the live site on 2026-12-19 (Enquiry and Opportunity created, then deleted). Keyword SEO round 1 live; indexing requested for 8 key pages. Next: measure in Search Console around 2027-01-19. Business name fix postponed. Details: `ops/environments.md`, `DECISIONS.md`.
 
 **Phase 6 (2026-11-13): search growth, SEO and AI search.** PR #19, #20, #21 merged and live (110 pages). Bing Webmaster and Bing Places set up, sitemaps submitted to Google and Bing. What is left: `ops/remaining-checklist.md`.
 
