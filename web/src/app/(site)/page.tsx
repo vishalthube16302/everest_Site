@@ -24,13 +24,17 @@ const stackerStats = [
   { value: "24 V", label: "120 Ah battery" },
 ];
 
+// Words from Search Console (90 days to 2026-12-19): "air compressor", "compressor machine",
+// "air compressor supplier/manufacturer", "near me", "repair", "on rent", "Pune".
+const homeTitle = "Air Compressor Manufacturer & Supplier, Pune | Everest";
+
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "Everest Hydro Pneumatic | Air Compressors, Pallet Trucks, Pune",
-    description: "Oil-free silent, dental, screw and reciprocating air compressors, pallet trucks, stackers and lifting tables from Everest, Pimpri-Chinchwad. Get a quote.",
+    title: homeTitle,
+    description: "Air compressor manufacturer, dealer and supplier in Pimpri-Chinchwad, Pune. Oil-free, dental and screw compressors, pallet trucks. Repair, rent and spare parts.",
     path: "/",
   }),
-  title: { absolute: "Everest Hydro Pneumatic | Air Compressors, Pallet Trucks, Pune" },
+  title: { absolute: homeTitle },
 };
 
 export default async function HomePage() {

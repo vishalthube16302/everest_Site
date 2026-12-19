@@ -11,7 +11,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { ContactPanel, PriceBlock, ProductCard, SpecTable, TrustLine } from "@/components/ui";
 import { categoryGuides } from "@/lib/category-guides";
 import { getCategoriesWithProducts, getFilms, getPrice, getProductImages, getProducts, getReviews, getSite, keySpecs, specRows } from "@/lib/data";
-import { abs, breadcrumbJsonLd, faqJsonLd, pageMeta, productDescription, productJsonLd } from "@/lib/seo";
+import { abs, breadcrumbJsonLd, faqJsonLd, pageMeta, productDescription, productJsonLd, productTitle } from "@/lib/seo";
 import { shareContent } from "@/lib/share";
 import { whatsappLink } from "@/lib/site";
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = (await getProducts()).find((p) => p.slug === slug);
   if (!product) return {};
   return pageMeta({
-    title: product.seo_title?.trim() || product.name,
+    title: product.seo_title?.trim() || productTitle(product),
     description: product.seo_description?.trim() || productDescription(product),
     path: `/products/${product.slug}`,
     image: sharePicture(product),
