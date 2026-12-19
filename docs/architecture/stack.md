@@ -13,7 +13,7 @@ Vite, React 18, TypeScript, Tailwind, `vite-react-ssg` and Supabase. Data loaded
 | Animation | Motion for interface effects, CSS where enough |
 | Data and login | Supabase, Everest V2 project |
 | Hosting | Cloudflare, separate project on `redesign/v2` |
-| Leads | Existing Salesforce Lightning Out form |
+| Leads | Own HTML form posting to Salesforce Apex REST (FW3 org), see ops/environments.md |
 | Films | Chrome and ffmpeg renderer, hosted on Cloudflare |
 
 ## How content updates work

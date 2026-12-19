@@ -20,15 +20,15 @@ Branch from `origin/main`, because local `main` was 9 commits behind on 2026-11-
 
 ## Salesforce
 
-Lightning Out app `c:WebsiteInquiryApp` with component `c:websiteInquiryForm`. Endpoint details are in `web/src/lib/lightning.ts`.
+Plain HTML form on `/contact` (`web/src/components/EnquiryForm.tsx`). It shows at once and posts JSON as `text/plain` (no CORS preflight) to the Apex REST endpoint in `web/src/lib/enquiry.ts`:
+`/External/services/apexrest/website-inquiry` on the FW3 Experience site, class `WebsiteInquiryApi` (FW3 project).
 
-The form loads from Salesforce, and Salesforce only serves it to addresses it trusts. So it may work on the real domain and fail on `localhost` or a preview address. The owner saw this on the old site. It cannot be proven from this computer.
-
-- The form is on `/contact` only, and loads when the visitor scrolls near it.
-- If it does not load within 15 seconds, the page shows WhatsApp, phone and a **Try the form again** button, so a lead is never lost.
-- Before launch, test on the real address. If the form does not appear, add that address in Salesforce under CORS allowed origins and the Lightning Out trusted sites, then reload.
-- Test the Cloudflare preview address the same way, as soon as it exists.
-
+- The endpoint calls `WebsiteInquiryController.saveInquiry`: same checks, honeypot and Enquiry -> Opportunity (LeadSource "Web") flow as the old Lightning form. Posts made in under 2.5 seconds are dropped as bots.
+- Allowed origins (answer readable): everesthps.com, www, everest-site.pages.dev and its previews, localhost:3000. Add new ones in `WebsiteInquiryApi.cls`.
+- Product list in `lib/enquiry.ts` must match the active values of Opportunity `Product_Category__c`.
+- On a send error the form shows the reason and a WhatsApp link. A successful send fires GA4 event `generate_lead`.
+- The old Lightning Out app (`c:WebsiteInquiryApp`) stays in Salesforce, unused by the site.
+- Developer Edition org: the owner must log in at least once every 30 days or it can be locked.
 ## Other public listings
 
 - IndiaMART site: everesthps.in

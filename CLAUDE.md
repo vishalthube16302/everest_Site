@@ -7,7 +7,7 @@ Rebuild of everesthps.com on branch `redesign/v2`. Start with `docs/STATUS.md`, 
 - The live site must not stop. Never merge to `main` or change the live domain until the owner says so.
 - Live Supabase project `vbemwnwmssuzmzxyozmp` is read-only. All work goes to Everest V2, `gnnqwuwaojttcwfzdrko`.
 - Stay on the free Supabase plan.
-- Leads go through the existing Salesforce form. Do not replace it.
+- Leads go only to Salesforce (FW3 org), through the website form and Apex endpoint `WebsiteInquiryApi`. No other lead store.
 - The repo is public. No passwords, keys, customer data or product prices in any file.
 - Publish only claims listed in `docs/content/verified-facts.md`.
 - Show no other brand anywhere on the site, including product photos and quoted reviews.
