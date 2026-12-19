@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { ENQUIRY_CATEGORIES, isValidPhone, sendEnquiry } from "@/lib/enquiry";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ENQUIRY_CATEGORIES, isValidPhone, sendEnquiry, wakeSalesforce } from "@/lib/enquiry";
 import { whatsappLink } from "@/lib/site";
 
 // Plain HTML form: shows at once, posts straight to Salesforce (see lib/enquiry.ts).
@@ -16,8 +16,20 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
   const [errors, setErrors] = useState<Partial<Record<keyof typeof EMPTY, string>>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [serverError, setServerError] = useState("");
+  const [slow, setSlow] = useState(false);
+
+  // After 5 seconds of sending, tell the person we are still working on it.
+  useEffect(() => {
+    if (state !== "sending") return;
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [state]);
 
   function set(name: keyof typeof EMPTY, value: string) {
+    if (startedAt.current === null) wakeSalesforce();
     startedAt.current ??= Date.now();
     setForm((current) => ({ ...current, [name]: value }));
     if (errors[name]) setErrors((current) => ({ ...current, [name]: undefined }));
@@ -114,9 +126,14 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
       {state === "failed" && (
         <div role="alert" className="text-[15px]">
           <p className="font-semibold text-brand">{serverError}</p>
-          <a href={whatsappLink(whatsapp, productName)} className="mt-1 inline-block py-1 font-semibold text-brand hover:underline">
-            Send it on WhatsApp instead →
-          </a>
+          <div className="mt-1 flex flex-wrap gap-x-5">
+            <a href={whatsappLink(whatsapp, productName)} className="py-1 font-semibold text-brand hover:underline">
+              Send it on WhatsApp instead →
+            </a>
+            <a href={phoneHref} className="py-1 font-semibold text-brand hover:underline tabular">
+              Call {phoneDisplay}
+            </a>
+          </div>
         </div>
       )}
 
@@ -124,6 +141,9 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
         <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={state === "sending"}>
           {state === "sending" ? "Sending..." : "Send enquiry"}
         </button>
+        {slow && (
+          <p role="status" className="mt-2 text-[15px] font-semibold">Still sending, please wait…</p>
+        )}
         <p className="mt-2 text-[14px] text-muted">We reply within 24 hours. We never share your number.</p>
       </div>
     </form>
