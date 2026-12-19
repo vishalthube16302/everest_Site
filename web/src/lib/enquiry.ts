@@ -30,7 +30,7 @@ export type EnquiryResult = { ok: true } | { ok: false; error: string };
 
 const SEND_FAILED = "Sorry, we could not send your enquiry. Please try again or WhatsApp us.";
 const TIMED_OUT =
-  "This is taking too long. Your enquiry may still reach us. To be sure, send it on WhatsApp or call us.";
+  "We could not confirm your enquiry. It may still reach us. To be sure, send it on WhatsApp or call us.";
 const TIME_LIMIT_MS = 30_000;
 const HEADERS = { "Content-Type": "text/plain;charset=UTF-8" };
 
@@ -48,6 +48,7 @@ export async function sendEnquiry(input: EnquiryInput): Promise<EnquiryResult> {
       method: "POST",
       headers: HEADERS,
       body: JSON.stringify(input),
+      keepalive: true, // finishes even if the person closes the page
       signal: AbortSignal.timeout(TIME_LIMIT_MS),
     });
     const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;

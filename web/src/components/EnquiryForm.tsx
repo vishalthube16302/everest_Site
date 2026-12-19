@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ENQUIRY_CATEGORIES, isValidPhone, sendEnquiry, wakeSalesforce } from "@/lib/enquiry";
 import { whatsappLink } from "@/lib/site";
 
@@ -14,19 +14,8 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
   const startedAt = useRef<number | null>(null);
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof typeof EMPTY, string>>>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "sent" | "failed">("idle");
   const [serverError, setServerError] = useState("");
-  const [slow, setSlow] = useState(false);
-
-  // After 5 seconds of sending, tell the person we are still working on it.
-  useEffect(() => {
-    if (state !== "sending") return;
-    const timer = setTimeout(() => setSlow(true), 5000);
-    return () => {
-      clearTimeout(timer);
-      setSlow(false);
-    };
-  }, [state]);
 
   function set(name: keyof typeof EMPTY, value: string) {
     if (startedAt.current === null) wakeSalesforce();
@@ -44,23 +33,24 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
     return Object.keys(found).length === 0;
   }
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  // Thank the person at once and send in the background (keepalive: the send carries on even
+  // if they close the page). Salesforce can take ~20 s when it wakes up. If the send fails while
+  // the page is open, the form comes back with their details and the WhatsApp and call links.
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (state === "sending" || !validate()) return;
-    setState("sending");
+    if (state === "sent" || !validate()) return;
+    setState("sent");
     setServerError("");
-    const result = await sendEnquiry({
-      ...form,
-      elapsedMs: startedAt.current ? Date.now() - startedAt.current : 0,
+    const product = form.productCategory;
+    sendEnquiry({ ...form, elapsedMs: startedAt.current ? Date.now() - startedAt.current : 0 }).then((result) => {
+      if (result.ok) {
+        const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+        gtag?.("event", "generate_lead", { page: window.location.pathname, product });
+      } else {
+        setState("failed");
+        setServerError(result.error);
+      }
     });
-    if (result.ok) {
-      setState("sent");
-      const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-      gtag?.("event", "generate_lead", { page: window.location.pathname, product: form.productCategory });
-    } else {
-      setState("failed");
-      setServerError(result.error);
-    }
   }
 
   if (state === "sent") {
@@ -138,12 +128,7 @@ export function EnquiryForm({ productName, whatsapp, phoneDisplay, phoneHref }: 
       )}
 
       <div>
-        <button type="submit" className="btn btn-primary w-full sm:w-auto" disabled={state === "sending"}>
-          {state === "sending" ? "Sending..." : "Send enquiry"}
-        </button>
-        {slow && (
-          <p role="status" className="mt-2 text-[15px] font-semibold">Still sending, please wait…</p>
-        )}
+        <button type="submit" className="btn btn-primary w-full sm:w-auto">Send enquiry</button>
         <p className="mt-2 text-[14px] text-muted">We reply within 24 hours. We never share your number.</p>
       </div>
     </form>
