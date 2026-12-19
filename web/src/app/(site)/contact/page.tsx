@@ -11,8 +11,7 @@ export default async function ContactPage() {
   const site = await getSite();
   const maps = mapsUrl;
   const wa = whatsappLink(site.whatsappNumber, undefined, abs("/contact"));
-  // Phones: the quick WhatsApp and Call panel comes first, because the enquiry form takes a few seconds to load.
-  // Wide screens: form on the left; quick panel and details on the right.
+  // Phones: the quick WhatsApp and Call panel comes first. Wide screens: form on the left; quick panel and details on the right.
   return (
     <section className="page pb-4">
       <PageHero kicker="Contact" title="Tell us what you need." intro="We reply within 24 hours." />
@@ -28,9 +27,7 @@ export default async function ContactPage() {
 
         <div className="rounded-panel bg-surface p-6 md:col-start-1 md:row-span-2 md:row-start-1 md:p-8">
           <h2 className="display card-title mb-4">Send an enquiry</h2>
-          <div className="min-h-[360px]">
-            <EnquiryForm whatsapp={site.whatsappNumber} phoneDisplay={site.phoneDisplay} phoneHref={site.phoneHref} />
-          </div>
+          <EnquiryForm whatsapp={site.whatsappNumber} phoneDisplay={site.phoneDisplay} phoneHref={site.phoneHref} />
           <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">
             Form not working? Send the same details on{" "}
             <a href={wa} data-cta="contact_form_help" className="font-semibold text-brand hover:underline">WhatsApp</a> or call{" "}

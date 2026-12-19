@@ -63,3 +63,4 @@ Ask each question in ChatGPT, Gemini and Perplexity (signed out or private windo
 | Month | Clicks | Non-brand clicks | Impressions | Avg position | Indexed pages | AI answers naming Everest (of 60) |
 |---|---|---|---|---|---|---|
 | 2026-11 (baseline) | 79 in 3 months | few | 4.92K in 3 months | 6.5 | 61 | not yet tested |
+| 2026-12 (checked 12-19) | 30 in 28 days | not measured | 2.96K in 28 days | 13.1 | 95 (96 not indexed) | not tested |

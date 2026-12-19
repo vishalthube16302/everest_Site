@@ -169,6 +169,26 @@ p {
     color: #fff;
   }
 
+  /* Public enquiry form. 16px text stops phones zooming in. */
+  .finput {
+    min-height: 52px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fff;
+    font-size: 16px;
+  }
+
+  .finput:focus {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 0;
+    border-color: var(--color-ink);
+  }
+
+  .finput[aria-invalid="true"] {
+    border-color: var(--color-brand);
+  }
+
   .tile {
     transition: transform 0.25s ease;
   }
