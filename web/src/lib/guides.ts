@@ -64,7 +64,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "air-compressor-maintenance-checklist",
-    title: "Air compressor maintenance checklist",
+    title: "Air compressor maintenance checklist: daily, weekly, monthly",
     description: "Daily, weekly and monthly air compressor checks: drain the tank, clean the filter, check oil, belts, leaks and the safety valve. From Everest, Pune.",
     answer: "Drain the tank every day, clean or change the intake filter regularly, check oil on oil-lubricated pumps, look for leaks, and test the safety valve. Book a service when you see a change in noise, pressure or fill time.",
     sections: [
@@ -86,7 +86,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "why-air-compressor-will-not-start",
-    title: "Why will my air compressor not start?",
+    title: "Air compressor not starting? Causes and fixes",
     description: "Air compressor not starting? Check power, the pressure switch, tank pressure, the starter or capacitor, and motor protection. When to call for repair.",
     answer: "Most often the tank is still above cut-in pressure, the power or breaker is off, the pressure switch or capacitor has failed, or the motor's thermal protection has tripped. Check the simple things first, then call for repair.",
     sections: [

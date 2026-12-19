@@ -62,10 +62,15 @@ export const sameAs = [...profiles.map((p) => p.url), "https://www.everesthps.in
 
 const trim = (text: string, max = 158) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`);
 
-// Product description built from the product's own specs. It never mentions price.
+// Product description built from the product's own specs. It never states a price.
 export function productDescription(product: Product) {
-  const specs = keySpecs(product, 3).map((r) => `${r.label}: ${r.value}`).join("; ");
-  return trim(`${product.name} from Everest, Pimpri-Chinchwad.${specs ? ` ${specs}.` : ""} Get a quote.`);
+  const specs = keySpecs(product, 2).map((r) => `${r.label}: ${r.value}`).join("; ");
+  return trim(`${product.name} from Everest, Pimpri-Chinchwad, Pune.${specs ? ` ${specs}.` : ""} Get a price quote.`);
+}
+
+// Product page title: adds "in Pune" when it still fits in Google's title width.
+export function productTitle(product: Product) {
+  return product.name.length <= 45 ? `${product.name} in Pune` : product.name;
 }
 
 // ---- Structured data (schema.org) ----
