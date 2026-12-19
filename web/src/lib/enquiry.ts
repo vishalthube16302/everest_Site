@@ -29,20 +29,33 @@ export type EnquiryInput = {
 export type EnquiryResult = { ok: true } | { ok: false; error: string };
 
 const SEND_FAILED = "Sorry, we could not send your enquiry. Please try again or WhatsApp us.";
+const TIMED_OUT =
+  "This is taking too long. Your enquiry may still reach us. To be sure, send it on WhatsApp or call us.";
+const TIME_LIMIT_MS = 30_000;
+const HEADERS = { "Content-Type": "text/plain;charset=UTF-8" };
+
+// The free Salesforce org sleeps when idle; its first answer can take about 20 seconds.
+// The form calls this when someone starts typing, so Salesforce is awake by the time they send.
+// elapsedMs 0 is answered as a bot post: 200, nothing saved (WebsiteInquiryApi).
+export function wakeSalesforce() {
+  fetch(ENQUIRY_ENDPOINT, { method: "POST", headers: HEADERS, body: '{"elapsedMs":0}' }).catch(() => {});
+}
 
 // text/plain keeps this a "simple" request: no CORS preflight, one round trip.
 export async function sendEnquiry(input: EnquiryInput): Promise<EnquiryResult> {
   try {
     const response = await fetch(ENQUIRY_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      headers: HEADERS,
       body: JSON.stringify(input),
+      signal: AbortSignal.timeout(TIME_LIMIT_MS),
     });
     const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
     if (response.ok && data?.ok) return { ok: true };
     return { ok: false, error: data?.error || SEND_FAILED };
-  } catch {
-    return { ok: false, error: SEND_FAILED };
+  } catch (error) {
+    const timedOut = error instanceof DOMException && error.name === "TimeoutError";
+    return { ok: false, error: timedOut ? TIMED_OUT : SEND_FAILED };
   }
 }
 
