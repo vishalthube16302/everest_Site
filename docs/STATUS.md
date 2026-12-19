@@ -2,7 +2,7 @@
 
 Updated: 2026-12-19
 
-**Instant enquiry form (2026-12-19, branch `feature/instant-enquiry-form`, not committed):** audit showed 28 quote taps but only 1 web lead since launch, because the Lightning form loads slowly and asks 6 questions. Replaced by our own HTML form (name, phone, product, optional message) that posts to the new Apex REST class `WebsiteInquiryApi` in the FW3 org (deployed, 20 tests pass). Leads still become Opportunities with LeadSource "Web". Next: one real test lead from the preview, then the owner merges. Business name fix and keyword SEO are next in line. Details: `ops/environments.md`, `DECISIONS.md`.
+**Instant enquiry form (2026-12-19, live on `main`):** our own HTML form (name, phone, product, optional message) posts to Apex REST class `WebsiteInquiryApi` in the FW3 org. Leads still become Opportunities with LeadSource "Web". The form wakes Salesforce when someone starts typing, shows "Still sending" after 5 s and stops after 30 s. Next.js 16.5.3. Next: owner sends one real test lead; keyword SEO. Business name fix postponed. Details: `ops/environments.md`, `DECISIONS.md`.
 
 **Phase 6 (2026-11-13): search growth, SEO and AI search.** PR #19, #20, #21 merged and live (110 pages). Bing Webmaster and Bing Places set up, sitemaps submitted to Google and Bing. What is left: `ops/remaining-checklist.md`.
 
